@@ -84,9 +84,62 @@ skinSelect.addEventListener("change", updateCharacterPreview);
 hairSelect.addEventListener("change", updateCharacterPreview);
 clothesSelect.addEventListener("change", updateCharacterPreview);
 
-// EVENT: Save character data when clicking Start Day 1
+// STATE: Tracks resilience progress (0 to 30) and unlocked skills
+let resilienceScore = 0;
+let currentDay = 1;
+let unlockedAchievements = [];
+
+// ELEMENTS: Main Game HUD & Modals
+const gameScreen = document.getElementById("gameScreen");
+const backToCreatorBtn = document.getElementById("backToCreatorBtn");
+const menuBtn = document.getElementById("menuBtn");
+const trophyBtn = document.getElementById("trophyBtn");
+
+const menuModal = document.getElementById("menuModal");
+const goMainMenuBtn = document.getElementById("goMainMenuBtn");
+const restartGameBtn = document.getElementById("restartGameBtn");
+const continueGameBtn = document.getElementById("continueGameBtn");
+
+const trophyModal = document.getElementById("trophyModal");
+const closeTrophyBtn = document.getElementById("closeTrophyBtn");
+
+// FUNCTION: Updates the Mood Bar emoji, color, and width based on score (0-30)
+function updateMoodBar() {
+  const moodFill = document.getElementById("moodFill");
+  const moodEmoji = document.getElementById("moodEmoji");
+  const moodLabel = document.getElementById("moodLabel");
+
+  // Calculate percentage (minimum 4% so bar is visible at 0)
+  const percent = Math.max(4, (resilienceScore / 30) * 100);
+  moodFill.style.width = percent + "%";
+  moodLabel.textContent = "Resilience: " + resilienceScore + " / 30";
+
+  // Shift color and emoji from sad/red to happy/green
+  if (resilienceScore < 10) {
+    moodFill.style.backgroundColor = "#e53e3e"; // Red
+    moodEmoji.textContent = "😢";
+  } else if (resilienceScore < 20) {
+    moodFill.style.backgroundColor = "#dd6b20"; // Orange
+    moodEmoji.textContent = "😐";
+  } else if (resilienceScore < 30) {
+    moodFill.style.backgroundColor = "#3182ce"; // Blue
+    moodEmoji.textContent = "🙂";
+  } else {
+    moodFill.style.backgroundColor = "#38a169"; // Green
+    moodEmoji.textContent = "😄";
+  }
+}
+
+// FUNCTION: Copies customized character appearance into the main game HUD
+function loadCharacterToHUD() {
+  document.getElementById("displayPlayerName").textContent = playerData.name;
+  document.getElementById("hudHead").style.backgroundColor = playerData.skin;
+  document.getElementById("hudHair").style.backgroundColor = playerData.hair;
+  document.getElementById("hudOutfit").textContent = playerData.clothes;
+}
+
+// EVENT: Start Day 1 and open the Main Game HUD
 startJourneyBtn.addEventListener("click", function() {
-  // Use typed name, or default to "Y/N" if left blank
   const typedName = playerNameInput.value.trim();
   playerData.name = typedName !== "" ? typedName : "Y/N";
   playerData.gender = document.getElementById("genderSelect").value;
@@ -94,5 +147,52 @@ startJourneyBtn.addEventListener("click", function() {
   playerData.hair = hairSelect.value;
   playerData.clothes = clothesSelect.value;
 
-  alert("Welcome, " + playerData.name + "! Ready for Day 1!");
+  loadCharacterToHUD();
+  updateMoodBar();
+
+  creatorScreen.classList.add("hidden");
+  gameScreen.classList.remove("hidden");
+});
+
+// EVENT: Back button from Game HUD to Character Creator
+backToCreatorBtn.addEventListener("click", function() {
+  gameScreen.classList.add("hidden");
+  creatorScreen.classList.remove("hidden");
+});
+
+// EVENTS: 3-Line Menu Modal controls
+menuBtn.addEventListener("click", function() {
+  menuModal.classList.remove("hidden");
+});
+
+continueGameBtn.addEventListener("click", function() {
+  menuModal.classList.add("hidden");
+});
+
+goMainMenuBtn.addEventListener("click", function() {
+  menuModal.classList.add("hidden");
+  gameScreen.classList.add("hidden");
+  currentQuoteIndex = 0;
+  renderIntroQuote();
+  introScreen.classList.remove("hidden");
+});
+
+restartGameBtn.addEventListener("click", function() {
+  // Reset progress back to Day 1
+  resilienceScore = 0;
+  currentDay = 1;
+  unlockedAchievements = [];
+  updateMoodBar();
+  menuModal.classList.add("hidden");
+  gameScreen.classList.add("hidden");
+  creatorScreen.classList.remove("hidden");
+});
+
+// EVENTS: Trophy Achievements Modal controls
+trophyBtn.addEventListener("click", function() {
+  trophyModal.classList.remove("hidden");
+});
+
+closeTrophyBtn.addEventListener("click", function() {
+  trophyModal.classList.add("hidden");
 });

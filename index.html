@@ -108,6 +108,80 @@
       </div>
     </section>
 
+  <!-- SCREEN 3: MAIN GAME HUD -->
+    <section id="gameScreen" class="screen hidden">
+      <div class="card game-card">
+        
+        <!-- Top Navigation Bar: Back, Mood Bar, Trophy, Menu -->
+        <div class="hud-top">
+          <button id="backToCreatorBtn" class="icon-btn" title="Edit Character">⬅️</button>
+          
+          <!-- Mood / Resilience Progress Bar (0 to 30) -->
+          <div class="mood-container">
+            <div class="mood-header">
+              <span id="moodEmoji">😢</span>
+              <span id="moodLabel">Resilience: 0 / 30</span>
+            </div>
+            <div class="progress-track">
+              <div id="moodFill" class="progress-fill"></div>
+            </div>
+          </div>
+
+          <div class="hud-actions">
+            <button id="trophyBtn" class="icon-btn" title="Achievements">🏆</button>
+            <button id="menuBtn" class="icon-btn" title="Menu">☰</button>
+          </div>
+        </div>
+
+        <!-- Character Display & Speech Bubble -->
+        <div class="stage-character">
+          <div class="mini-avatar">
+            <div id="hudHair" class="char-hair"></div>
+            <div id="hudHead" class="char-head"><span id="hudFace">😟</span></div>
+            <div id="hudOutfit" class="char-outfit">👕</div>
+          </div>
+          <div id="characterSpeech" class="speech-bubble">
+            Hi <span id="displayPlayerName">Y/N</span>, today is tough... let's face it together.
+          </div>
+        </div>
+
+        <!-- Daily Mission Area (Will be populated in Feature 3) -->
+        <div id="missionArea" class="mission-box">
+          <h3 id="dayTitle">Day 1 – Failed an important exam</h3>
+          <p id="dayMissionText">Mission interactive area will load here in the next step!</p>
+        </div>
+
+      </div>
+    </section>
+
   </main>
+
+  <!-- MODAL 1: PAUSE / MAIN MENU (3-LINE BUTTON) -->
+  <div id="menuModal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <h3>Game Menu</h3>
+      <p class="permanent-quote">
+        "You can't control everyday challenge life brings, but you can learn how to face them, recover, and grow stronger."
+      </p>
+      <div class="modal-buttons">
+        <!-- Main Menu (3-line icon), Restart (rotating arrow), Continue (play triangle) -->
+        <button id="goMainMenuBtn" class="btn secondary-btn">☰ Main Menu</button>
+        <button id="restartGameBtn" class="btn secondary-btn">🔄 Restart</button>
+        <button id="continueGameBtn" class="btn primary-btn">▶ Continue</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: ACHIEVEMENTS (TROPHY BUTTON) -->
+  <div id="trophyModal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <h3>🏆 Resilience Achievements</h3>
+      <p class="modal-sub">Skills you have unlocked on your journey:</p>
+      <ul id="achievementList" class="achievement-list">
+        <li class="empty-msg">No skills unlocked yet. Complete Day 1 to earn your first badge!</li>
+      </ul>
+      <button id="closeTrophyBtn" class="btn primary-btn">Close</button>
+    </div>
+  </div>
 </body>
 </html>
