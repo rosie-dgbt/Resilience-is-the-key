@@ -17,7 +17,97 @@
   <script src="script.js" defer></script>
 </head>
 
+
 <body>
-  <!-- Application features will be added here -->
+ <!-- MAIN APP CONTAINER -->
+  <main class="app-container">
+
+    <!-- SCREEN 1: INTRO QUOTES -->
+    <section id="introScreen" class="screen active">
+      <div class="card intro-card">
+        <h1 class="game-title">Resilience Is The Key</h1>
+        
+        <!-- Quote lines revealed step by step -->
+        <p id="introQuote" class="quote-text">Do you know what resilience is?</p>
+        
+       <!-- Navigation buttons for Intro quotes -->
+<div class="btn-group">
+  <button id="prevQuoteBtn" class="btn secondary-btn hidden">Back</button>
+  <button id="nextQuoteBtn" class="btn primary-btn">Continue</button>
+</div>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: CHARACTER CREATION -->
+    <section id="creatorScreen" class="screen hidden">
+      <div class="card creator-card">
+        <p class="subtitle">Let's help this character discover the power of resilience and how it can transform their life.</p>
+        <h2>Create Your Character</h2>
+
+        <!-- Character Visual Preview -->
+        <div class="character-preview" id="characterPreview">
+          <div id="charHair" class="char-hair"></div>
+          <div id="charHead" class="char-head">
+            <span class="char-face">🙂</span>
+          </div>
+          <div id="charOutfit" class="char-outfit">👕</div>
+        </div>
+
+        <!-- Name Input -->
+        <div class="form-group">
+          <label for="playerNameInput">Your Name (Y/N):</label>
+          <input type="text" id="playerNameInput" placeholder="Enter your name..." maxlength="20">
+        </div>
+
+        <!-- Customization Options -->
+        <div class="custom-grid">
+          <div class="form-group">
+            <label for="genderSelect">Gender:</label>
+            <select id="genderSelect">
+              <option value="Student">Neutral</option>
+              <option value="Boy">Boy</option>
+              <option value="Girl">Girl</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="skinSelect">Skin Tone:</label>
+            <select id="skinSelect">
+              <option value="#f9d5b8">Light</option>
+              <option value="#e0ac69">Medium</option>
+              <option value="#8d5524">Deep</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="hairSelect">Hair Color:</label>
+            <select id="hairSelect">
+              <option value="#2c221e">Dark Brown</option>
+              <option value="#111111">Black</option>
+              <option value="#d4af37">Blonde</option>
+              <option value="#8b3a3a">Auburn</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="clothesSelect">Outfit:</label>
+            <select id="clothesSelect">
+              <option value="👕">Casual Tee</option>
+              <option value="🧥">School Jacket</option>
+              <option value="👔">School Uniform</option>
+              <option value="🧶">Cozy Sweater</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Navigation buttons for Character Creator -->
+<div class="btn-group">
+  <button id="backToIntroBtn" class="btn secondary-btn">Back</button>
+  <button id="startJourneyBtn" class="btn primary-btn">Start Day 1</button>
+</div>
+      </div>
+    </section>
+
+  </main>
 </body>
 </html>
