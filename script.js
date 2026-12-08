@@ -132,7 +132,8 @@ function updateMoodBar() {
 
 // FUNCTION: Copies customized character appearance into the main game HUD
 function loadCharacterToHUD() {
-  document.getElementById("displayPlayerName").textContent = playerData.name;
+  document.getElementById("characterSpeech").textContent =
+  "Hi " + playerData.name + ", today is tough... let's face it together.";
   document.getElementById("hudHead").style.backgroundColor = playerData.skin;
   document.getElementById("hudHair").style.backgroundColor = playerData.hair;
   document.getElementById("hudOutfit").textContent = playerData.clothes;
@@ -178,14 +179,16 @@ goMainMenuBtn.addEventListener("click", function() {
 });
 
 restartGameBtn.addEventListener("click", function() {
-  // Reset progress back to Day 1
+  // Reset gameplay progress back to Day 1 while keeping the current character
   resilienceScore = 0;
   currentDay = 1;
   unlockedAchievements = [];
   updateMoodBar();
+
+  // Reset speech bubble and close the menu modal
+  document.getElementById("characterSpeech").textContent =
+    "Hi " + playerData.name + ", let's start fresh from Day 1 together!";
   menuModal.classList.add("hidden");
-  gameScreen.classList.add("hidden");
-  creatorScreen.classList.remove("hidden");
 });
 
 // EVENTS: Trophy Achievements Modal controls
