@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Sets the character encoding -->
+  <meta charset="UTF-8">
+
+  <!-- Helps the mini-game fit properly inside the frame -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Sets the mini-game title -->
+  <title>Day 1 Mini-Game: Cut the Rope</title>
+
+  <!-- Connects the mini-game CSS file -->
+  <link rel="stylesheet" href="game1.css">
+
+  <!-- Connects the mini-game JavaScript file -->
+  <script src="game1.js" defer></script>
+</head>
+
+<body>
+  <!-- Mini-game title and instructions -->
+  <div class="game-wrapper">
+    <p id="statusText" class="status-text">Swipe across the rope to cut it and land the block on the platform!</p>
+
+    <!-- HTML5 Canvas where the rope, block, walls, and platform will be drawn -->
+    <canvas id="gameCanvas" width="400" height="360"></canvas>
+
+    <!-- Button to retry if the block misses -->
+    <button id="retryBtn" class="retry-btn">🔄 Reset Block</button>
+  </div>
+</body>
+</html>
