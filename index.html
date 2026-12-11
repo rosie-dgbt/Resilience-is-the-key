@@ -133,32 +133,42 @@
           </div>
         </div>
 
-        <!-- Character Display & Speech Bubble -->
-        <div class="stage-character">
-          <div class="mini-avatar">
-            <div id="hudHair" class="char-hair"></div>
-            <div id="hudHead" class="char-head"><span id="hudFace">😟</span></div>
-            <div id="hudOutfit" class="char-outfit">👕</div>
-          </div>
-          <div id="characterSpeech" class="speech-bubble">
-            Hi <span id="displayPlayerName">Y/N</span>, today is tough... let's face it together.
-          </div>
-        </div>
-
-        <!-- Daily Mission Area -->
-        <div id="missionArea" class="mission-box">
-          <h3 id="dayTitle">Day 1 – Failed an important exam</h3>
-          <p id="dayMissionText">Stay steady and time your cut to land your focus block safely!</p>
+        <!-- Side-by-Side Dashboard: Left = Character & Story | Right = Mini-Game Arena -->
+        <div class="game-dashboard">
           
-          <!-- Loads Mini-Game 1 from the game_1 folder -->
-          <iframe 
-            id="miniGameFrame" 
-            src="mini_games/game_1/game1.html" 
-            width="100%" 
-            height="440" 
-            style="border: none; border-radius: 8px; margin-top: 10px;"
-            title="Day 1 Mini-Game">
-          </iframe>
+          <!-- Left Column: Character Display, Speech Bubble & Mission Story -->
+          <div class="story-sidebar">
+            <div class="stage-character">
+              <div class="mini-avatar">
+                <div id="hudHair" class="char-hair"></div>
+                <div id="hudHead" class="char-head"><span id="hudFace">😟</span></div>
+                <div id="hudOutfit" class="char-outfit">👕</div>
+              </div>
+              <div id="characterSpeech" class="speech-bubble">
+                Hi <span id="displayPlayerName">Y/N</span>, today is tough... let's face it together.
+              </div>
+            </div>
+
+            <div class="story-card">
+              <span class="day-badge">DAY 1 CHALLENGE</span>
+              <h3 id="dayTitle">One Step at a Time</h3>
+              <p id="dayMissionText">
+                Even tough days become manageable when you stay patient and keep trying. Time your cut and land your focus block on the platform to build your resilience!
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Column: Large Mini-Game Arena -->
+          <div id="missionArea" class="mission-box">
+            <!-- Loads Mini-Game 1 without scrollbars (check folder path!) -->
+            <iframe 
+              id="miniGameFrame" 
+              src="mini_games/game_1/game1.html" 
+              scrolling="no"
+              title="Day 1 Mini-Game">
+            </iframe>
+          </div>
+
         </div>
 
       </div>
