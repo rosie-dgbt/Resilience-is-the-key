@@ -199,3 +199,187 @@ trophyBtn.addEventListener("click", function() {
 closeTrophyBtn.addEventListener("click", function() {
   trophyModal.classList.add("hidden");
 });
+
+// DATA: Story prompts and badge titles for each day (add Day 3+ here as you build them!)
+const dayCatalog = {
+  1: {
+    title: "One Step at a Time",
+    mission: "Even tough days become manageable when you stay patient and keep trying. Time your cut and land your focus block on the platform to build your resilience!",
+    badge: "Steady Focus"
+  },
+  2: {
+    title: "Calm Under Pressure",
+    mission: "When things feel rushed, slowing down helps you make smarter choices. Complete Day 2 to strengthen your resilience!",
+    badge: "Calm Under Pressure"
+  }
+};
+
+// HELPER: Updates the story card and loads the matching mini-game file for currentDay
+function loadDayStage(dayNumber) {
+  const safeDay = Math.min(dayNumber, 30);
+  const info = dayCatalog[safeDay] || {
+    title: "Day " + safeDay + " Challenge",
+    mission: "Keep practicing your resilience skills to complete Day " + safeDay + "!",
+    badge: "Resilience Builder Day " + safeDay
+  };
+
+  document.querySelector(".day-badge").textContent = "DAY " + safeDay + " CHALLENGE";
+  document.getElementById("dayTitle").textContent = info.title;
+  document.getElementById("dayMissionText").textContent = info.mission;
+
+  // Point the iframe to mini_games/game_1/game1.html, game_2/game2.html, etc.
+  const frame = document.getElementById("miniGameFrame");
+  const targetSrc = "mini_games/game_" + safeDay + "/game" + safeDay + ".html";
+  if (!frame.getAttribute("src").endsWith(targetSrc)) {
+    frame.src = targetSrc;
+  }
+}
+
+// FUNCTION: Renders all unlocked badges and Collect Award buttons in the Trophy modal
+function renderAchievements() {
+  const achievementList = document.getElementById("achievementList");
+  achievementList.innerHTML = "";
+
+  if (unlockedAchievements.length === 0) {
+    achievementList.innerHTML =
+      '<li class="empty-msg">No skills unlocked yet. Complete Day 1 to earn your first badge!</li>';
+    return;
+  }
+
+  let hasUnclaimed = false;
+
+  unlockedAchievements.forEach(function(badgeObj, index) {
+    if (!badgeObj.claimed) hasUnclaimed = true;
+
+    const item = document.createElement("li");
+    item.style.display = "flex";
+    item.style.justifyContent = "space-between";
+    item.style.alignItems = "center";
+    item.style.gap = "10px";
+
+    const label = document.createElement("span");
+    label.innerHTML = "🏅 <strong>" + badgeObj.title + "</strong> (Day " + badgeObj.day + ")";
+    item.appendChild(label);
+
+    if (!badgeObj.claimed) {
+      const btn = document.createElement("button");
+      btn.className = "btn primary-btn";
+      btn.style.padding = "6px 12px";
+      btn.style.fontSize = "0.85rem";
+      btn.textContent = "Collect Award";
+
+      btn.addEventListener("click", function() {
+        unlockedAchievements[index].claimed = true;
+        document.getElementById("characterSpeech").textContent =
+          "Awesome job " + playerData.name + "! You collected the " + badgeObj.title + " award!";
+        renderAchievements();
+        saveGameProgress();
+      });
+
+      item.appendChild(btn);
+    } else {
+      const status = document.createElement("span");
+      status.style.color = "#16a34a";
+      status.style.fontWeight = "700";
+      status.textContent = "✅ Collected";
+      item.appendChild(status);
+    }
+
+    achievementList.appendChild(item);
+  });
+
+  // Highlight trophy icon whenever at least one award is waiting to be collected
+  trophyBtn.textContent = hasUnclaimed ? "🏆✨" : "🏆";
+}
+
+// FUNCTION: Handles completing any day (works for both Day 1 and your partner's Game 2+)
+function handleDayCompleted(completedDay, customBadgeTitle) {
+  // Prevent awarding the same day twice
+  const alreadyEarned = unlockedAchievements.some(function(b) {
+    return b.day === completedDay;
+  });
+  if (alreadyEarned) return;
+
+  const catalogEntry = dayCatalog[completedDay];
+  const badgeTitle = customBadgeTitle || (catalogEntry ? catalogEntry.badge : "Day " + completedDay + " Star");
+
+  unlockedAchievements.push({
+    day: completedDay,
+    title: badgeTitle,
+    claimed: false
+  });
+
+  resilienceScore = Math.min(30, resilienceScore + 1);
+  currentDay = Math.min(30, completedDay + 1);
+
+  updateMoodBar();
+  renderAchievements();
+  loadDayStage(currentDay);
+
+  document.getElementById("hudFace").textContent = "🙂";
+  document.getElementById("characterSpeech").textContent =
+    "Day " + completedDay + " complete, " + playerData.name + "! Resilience +1. Click the trophy to collect your award, or start Day " + currentDay + "!";
+
+  saveGameProgress();
+}
+
+// EVENT: Listen for completion messages from Day 1 (DAY_1_COMPLETE) or Day 2+ (DAY_COMPLETE)
+window.addEventListener("message", function(event) {
+  if (!event.data) return;
+
+  if (event.data.type === "DAY_1_COMPLETE") {
+    handleDayCompleted(1, "Steady Focus");
+  } else if (event.data.type === "DAY_COMPLETE") {
+    handleDayCompleted(event.data.day || currentDay, event.data.badgeTitle);
+  }
+});
+
+// STORAGE KEY: Name used to store non-sensitive game progress in browser localStorage
+const SAVE_KEY = "resilienceJourneySave_v1";
+
+// FUNCTION: Saves character, score, current day, and all unlocked achievements
+function saveGameProgress() {
+  const saveData = {
+    playerData: playerData,
+    resilienceScore: resilienceScore,
+    currentDay: currentDay,
+    unlockedAchievements: unlockedAchievements
+  };
+  localStorage.setItem(SAVE_KEY, JSON.stringify(saveData));
+}
+
+// FUNCTION: Loads saved progress from localStorage and resumes the Main Game HUD
+function loadGameProgress() {
+  const rawSave = localStorage.getItem(SAVE_KEY);
+  if (!rawSave) return;
+
+  try {
+    const saved = JSON.parse(rawSave);
+    if (!saved || !saved.playerData) return;
+
+    playerData = saved.playerData;
+    resilienceScore = saved.resilienceScore || 0;
+    currentDay = saved.currentDay || 1;
+    unlockedAchievements = Array.isArray(saved.unlockedAchievements) ? saved.unlockedAchievements : [];
+
+    loadCharacterToHUD();
+    updateMoodBar();
+    renderAchievements();
+    loadDayStage(currentDay);
+
+    if (unlockedAchievements.length > 0) {
+      document.getElementById("hudFace").textContent = "🙂";
+      document.getElementById("characterSpeech").textContent =
+        "Welcome back, " + playerData.name + "! Resilience: " + resilienceScore + " / 30. Ready for Day " + currentDay + "!";
+    }
+
+    introScreen.classList.add("hidden");
+    creatorScreen.classList.add("hidden");
+    gameScreen.classList.remove("hidden");
+  } catch (err) {
+    localStorage.removeItem(SAVE_KEY);
+  }
+}
+
+// Check for saved progress when the page loads
+loadGameProgress();
