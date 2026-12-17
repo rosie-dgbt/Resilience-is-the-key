@@ -1,0 +1,112 @@
+/*============================================= */
+/* COLORS                                         */
+/*============================================= */
+:root {
+    --bg: #f4f2ff;
+    --card: #ffffff;
+    --ink: #2b2d42;
+    --muted: #6b7090;
+    --line: #e4e2f3;
+    --primary: #6c5ce7;
+    --primary-dark: #5241d6
+    --green: #22c55e;
+    --coral: #f97362;
+}
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Nunito", "Segoe UI", Arial, sans-serif;
+    color: var(--ink);
+    background: linear-gradient(160deb, #ece9ff 0%, #f7f1ff 50%, #e6f7f0 100%);
+    min-height: 100vh;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+}
+
+.hidden {
+    display:none !important;
+}
+
+/*============================================= */
+/* SCREENS: only the "active one shows"           /*
+/*============================================= */
+.screen {
+    display: none;
+    min-height: 100vh;
+    padding: 24px 16px;
+}
+
+.screen.active {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+ 
+/*============================================= */
+/* BUTTONS                                        */
+/*============================================= */
+.btn {
+    background: var(--primary);
+    color: white;
+    font-weight: 700;
+    font-size: 16px;
+    padding: 12px 22px;
+    border-radius: 999px;
+    transition: transform 0.1, background 0.2s;
+}
+
+.btn:hover {
+    background: var(--primary-dark);
+}
+
+.btn:active {
+    transform: scale(0.96);
+}
+
+.btn:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.btn-light {
+    background: var(--line);
+    color: var(--ink);
+}
+
+.btn-light:hover { 
+    background: #d6d3ee;
+}
+
+.btn-small {
+    font-size: 14px;
+    padding: 8px 14px;
+}
+
+.btn-big {
+    width: 100%;
+    margin-top: 22px;
+    font-size: 18px;
+    padding: 14px;
+}
+.btn-wide {
+    width: 100%;
+}
+
+.btn-danger {
+    background: var(--coral);
+}
+
+.btn-danger:hover {
+    background: #e65c4b;
+}
+
