@@ -33,11 +33,11 @@ button {
 }
 
 .hidden {
-    display:none !important;
+    display: none !important;
 }
 
 /*============================================= */
-/* SCREENS: only the "active one shows"           /*
+/* SCREENS: only the "active" one shows           /*
 /*============================================= */
 .screen {
     display: none;
