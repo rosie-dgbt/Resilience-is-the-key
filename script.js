@@ -18,8 +18,34 @@ function newState() {
         player: null,                       // set by the character creator
         points: 0,                          // resilience points (0 to 30)
         day: 1,                             // current day 
-        badges:{}                           // e.g. { 1: "unlocked"} or { 1:
-"collected" }
+        badges:{}                           // e.g. { 1: "unlocked"} or { 1: "collected" }
     };
 }
 
+let state = newState();
+
+
+// ----- 3. SAVE AND LOAD (localStorage) -----
+function saveGame() {
+    localStorage.setItem(SAVE_KEY, JSON.stringify(state))
+}
+
+function loadGame() {
+    const saved = localStorage.getItem(SAVE_KEY);
+    if (saved) {
+        state = JSON.parse(saved);
+        if (state.player) {
+            // older saves don't have new character options, so fill them in
+            state.player = Object.assign({}, defaultCharacter, state.player);
+        }
+    }
+}
+
+
+//----- 4. SCREEN NAVIGATION -----
+function showScreen(id) {
+    document.querySelectorAll(."screen").forEach(function (screen) {
+        screen.classList.remove("active");
+    });
+    document.querySelector("#" + id).classList.add("active");
+}
