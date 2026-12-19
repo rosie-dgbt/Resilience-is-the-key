@@ -44,7 +44,7 @@ function loadGame() {
 
 //----- 4. SCREEN NAVIGATION -----
 function showScreen(id) {
-    document.querySelectorAll(."screen").forEach(function (screen) {
+    document.querySelectorAll(".screen").forEach(function (screen) {
         screen.classList.remove("active");
     });
     document.querySelector("#" + id).classList.add("active");
