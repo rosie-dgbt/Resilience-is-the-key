@@ -27,7 +27,7 @@ let state = newState();
 
 // ----- 3. SAVE AND LOAD (localStorage) -----
 function saveGame() {
-    localStorage.setItem(SAVE_KEY, JSON.stringify(state))
+    localStorage.setItem(SAVE_KEY, JSON.stringify(state));
 }
 
 function loadGame() {
