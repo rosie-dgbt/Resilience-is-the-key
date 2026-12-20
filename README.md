@@ -1,7 +1,7 @@
 # 🔑 Resilience Is The Key
 
 A 30-day web game where players build resilience one small step at a time.
-Built by: YOUR NAME
+Built by: GIA BAO TRAN (ROSIE)
 
 ## Tech stack
 

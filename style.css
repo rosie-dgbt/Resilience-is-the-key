@@ -8,7 +8,7 @@
     --muted: #6b7090;
     --line: #e4e2f3;
     --primary: #6c5ce7;
-    --primary-dark: #5241d6
+    --primary-dark: #5241d6;
     --green: #22c55e;
     --coral: #f97362;
 }
@@ -37,7 +37,7 @@ button {
 }
 
 /*============================================= */
-/* SCREENS: only the "active" one shows           /*
+/* SCREENS: only the "active" one shows /*
 /*============================================= */
 .screen {
     display: none;
