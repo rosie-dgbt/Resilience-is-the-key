@@ -93,7 +93,25 @@ document.querySelector("#quoteDots").innerHTML = dotsHTML;
 backBtn.disabled = quoteIndex === 0;
 if (quoteIndex === quotes.length - 1) {
     continueBtn.textContent = state.player ? "Back to the game →" : "Create my character →";
-} else {
+ } else {
     continueBtn.textContent = "Continue";
+ }
 }
-}
+
+backBtn.addEventListener("click", function() {
+    if (quoteIndex > 0) {
+        quoteIndex = quoteIndex - 1;
+        showQuote();
+    }
+});
+
+continueBtn.addEventListener("click", function () {
+    if (quoteIndex < quotes.length - 1) {
+        quoteIndex = quoteIndex + 1;
+        showQuote();
+    } else if (state.player) {
+        showScreen("gameScreen");
+    } else {
+        openCreator();
+    }
+});
