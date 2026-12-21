@@ -81,5 +81,19 @@ function showQuote() {
     document.querySelector ("#quoteText").textContent = quote.text;
 // one dot per quote, the current one is wider
 let dotsHTML = "";
-quotes.forEach(function (q,i) 
+quotes.forEach(function (q, i) {
+if (i === quoteIndex) {
+    dotsHTML += '<span class="dot-step current"></span>';
+} else {
+    dotsHTML += '<span class="dot-step"></span>';
+}
+});
+document.querySelector("#quoteDots").innerHTML = dotsHTML;
+
+backBtn.disabled = quoteIndex === 0;
+if (quoteIndex === quotes.length - 1) {
+    continueBtn.textContent = state.player ? "Back to the game →" : "Create my character →";
+} else {
+    continueBtn.textContent = "Continue";
+}
 }
