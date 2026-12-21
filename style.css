@@ -111,3 +111,68 @@ button {
     background: #e65c4b;
 }
 
+
+/*============================================= */
+/* SCREEN 1: INTRO                               */
+/*============================================= */
+.intro-card {
+    background: var(--card);
+    width: 100%;
+    max-width: 520px;
+    border-radius: 28px;
+    padding: 36px 32px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(60, 50, 140, 0.12);
+}
+
+.logo {
+    font-weight: 900;
+    color: var(--primary);
+    margin-bottom: 24px;
+}
+
+.quote-icon {
+    font-size: 64px;
+    margin-bottom: 8px;
+}
+
+.intro-card h1 {
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.quote-text {
+    font-size: 18px;
+    line-height: 1.5;
+    color: var(--muted);
+    min-height: 82px;
+}
+
+.dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 22px 0;
+}
+
+.dot-step {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--line);
+}
+
+.dot-step.current {
+    background: var(--primary);
+    width: 26px;
+    border-radius: 999px;
+}
+
+.button-row {
+    display: flex;
+    gap: 12px;
+}
+
+.button-row.btn {
+    flex: 1;
+}
