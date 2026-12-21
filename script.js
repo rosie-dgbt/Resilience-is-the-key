@@ -49,3 +49,37 @@ function showScreen(id) {
     });
     document.querySelector("#" + id).classList.add("active");
 }
+
+
+// =====================================================
+// SCREEN 1: INTRO QUOTES
+// =====================================================
+// Intro screen quotes
+const quotes = [
+    { icon: "🌱", title: "What is resilience?",
+      text: "Resilience is your ability to bounce back when things get hard. It isn't something you're born with. It's a skill." },
+
+    { icon: "🧱", title: "Built one step at a time",
+      text: "Like a muscle, resilience grows a little every time you try again after a setback." },
+    
+    { icon: "🌧️", title: "Tough day are part of it",
+      text: "\"Do not judge me by my success, judge me by how many times i fell down and got back up again.\"— Nelson Mandela" },
+
+    { icon: "🔑", title: "Your 30-days challenge",
+      text: "Each day bring one small challenge. Finish it to earn +1 Resilience and a badge. Ready?" }
+];
+
+
+let quoteIndex = 0
+const backBtn = document.querySelector("#backBtn");
+const continueBtn = document.querySelector("#continueBtn");
+
+function showQuote() {
+    const quote = quotes[quoteIndex];
+    document.querySelector ("#quoteIcon").textContent = quote.icon;
+    document.querySelector ("#quoteTitle").textContent = quote.title;
+    document.querySelector ("#quoteText").textContent = quote.text;
+// one dot per quote, the current one is wider
+let dotsHTML = "";
+quotes.forEach(function (q,i) 
+}
