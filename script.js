@@ -62,15 +62,15 @@ const quotes = [
     { icon: "🧱", title: "Built one step at a time",
       text: "Like a muscle, resilience grows a little every time you try again after a setback." },
     
-    { icon: "🌧️", title: "Tough day are part of it",
-      text: "\"Do not judge me by my success, judge me by how many times i fell down and got back up again.\"— Nelson Mandela" },
+    { icon: "🌧️", title: "Tough days are part of it",
+      text: "\"Do not judge me by my success, judge me by how many times I fell down and got back up again.\"— Nelson Mandela" },
 
-    { icon: "🔑", title: "Your 30-days challenge",
-      text: "Each day bring one small challenge. Finish it to earn +1 Resilience and a badge. Ready?" }
+    { icon: "🔑", title: "Your 30-day challenge",
+      text: "Each day brings one small challenge. Finish it to earn +1 Resilience and a badge. Ready?" }
 ];
 
 
-let quoteIndex = 0
+let quoteIndex = 0;
 const backBtn = document.querySelector("#backBtn");
 const continueBtn = document.querySelector("#continueBtn");
 
@@ -115,3 +115,11 @@ continueBtn.addEventListener("click", function () {
         openCreator();
     }
 });
+
+
+// =====================================================
+// START THE APP 
+// =====================================================
+loadGame();
+showQuote();
+showScreen("introScreen");

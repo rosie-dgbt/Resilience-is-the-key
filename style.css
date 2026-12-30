@@ -37,7 +37,7 @@ button {
 }
 
 /*============================================= */
-/* SCREENS: only the "active" one shows /*
+/* SCREENS: only the "active" one shows  */
 /*============================================= */
 .screen {
     display: none;
@@ -173,6 +173,6 @@ button {
     gap: 12px;
 }
 
-.button-row.btn {
+.button-row .btn {
     flex: 1;
 }
