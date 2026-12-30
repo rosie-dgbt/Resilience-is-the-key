@@ -39,6 +39,86 @@
     </div>
   </div>
  </section>
+
+
+<!-- ============================================= -->
+<!-- SCREEN 2: CHARACTER CREATOR                    -->
+<!-- ============================================= -->
+<section id="creatorScreen" class="screen">
+  <div class="creator-card">
+    <h1>Create your character</h1>
+
+    <div class="creator-layout"> 
+      <!-- Live preview: the CSS draws the character from these divs -->
+      <div class="preview-box">
+        <div class="avatar" id="previewAvatar">
+          <div class="hair-back"></div>
+          <div class="neck"></div>
+          <div class="body"></div>
+          <div class="head">
+            <div class="eyes"></div>
+            <div class="smile"></div>
+          </div>
+          <div class="hair-top"></div>
+        </div>
+        <p id="previewName" class="preview-name">Your Name</p>
+      </div>
+
+      <!-- Choices -->
+       <div class="controls">
+         <label for="nameInput">Name</label>
+         <input id="nameInput" type="text" maxlength="14" placeholder="Type your name">
+
+
+         <p class="control-label">Gender</p>
+         <div class="option-row" data-group="gender">
+            <button class="option-btn" data-value="boy">Boy</button>
+            <button class="option-btn" data-value="girl">Girl</button>
+            <button class="option-btn" data-value="nonbinary">Non-binary</button>
+         </div>
+
+
+
+         <p class="control-label">Skin tone</p>
+         <div class="option-row" data-group="skin">
+            <button class="swatch" data-value="#f9d7b5" style="background-color: #f9d7b5"></button>
+            <button class="swatch" data-value="#e8b48a" style="background-color: #e8b48a"></button>
+            <button class="swatch" data-value="#c68642" style="background-color: #c68642"></button>
+            <button class="swatch" data-value="#8d5524" style="background-color: #8d5524"></button>
+            <button class="swatch" data-value="#5c3a21" style="background-color: #5c3a21"></button>
+         </div>
+
+
+
+          <p class="control-label">Hair color</p>
+          <div class="option-row" data-group="hair">
+            <button class="swatch" data-value="#2b1d14" style="background-color: #2b1d14"></button>
+            <button class="swatch" data-value="#6b3e26" style="background-color: #6b3e26"></button>
+            <button class="swatch" data-value="#e2b857" style="background-color: #e2b857"></button>
+            <button class="swatch" data-value="#b5452b" style="background-color: #b5452b"></button>
+            <button class="swatch" data-value="#7c5cff" style="background-color: #7c5cff"></button>
+          </div>
+
+
+
+          <p class="control-label">Outfit</p>
+          <div class="option-row" data-group="outfit">
+            <button class="swatch" data-value="#3b82f6" style="background-color: #3b82f6"></button>
+            <button class="swatch" data-value="#22c55e" style="background-color: #22c55e"></button>
+            <button class="swatch" data-value="#f97362" style="background-color: #f97362"></button>
+            <button class="swatch" data-value="#a855f7" style="background-color: #a855f7"></button>
+            <button class="swatch" data-value="#f59e0b" style="background-color: #f59e0b"></button>
+          </div>
+
+
+
+          <button id="startBtn" class="btn btn-big">Start Day 1 →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
       <script src="script.js"></script>
 </body>
 
