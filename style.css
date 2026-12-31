@@ -283,3 +283,150 @@ button {
     box-shadow: 0 0 0 3px var(--primary);
 }
 
+
+
+/*=============================================== */
+/* THE AVATAR                                         */  
+/* Everthing is sized in "em", so changing font-size  */
+/* on .avatar resizes the whole character.            */
+/* JavaScript sets --skin, --hair and --outfit.       */
+/*=============================================== */
+.avatar {
+    --skin: #e8b48a;
+    --hair: #2b1d14;
+    --outfit: #3b82f6;
+    font-size: relative;
+    position: relative;
+    width: 16em;
+    height: 20em;
+}
+
+
+.avatar div {
+    position: absolute;
+    transition: background 0.25s;
+}
+
+
+.avatar .head {
+    width: 9em;
+    height: 10em;
+    left: 3.5em;
+    top: 2em;
+    background: var(--skin);
+    border-radius: 45% 45% 48% 48%;
+    z-index: 3;
+}
+
+
+.avatar .eyes {
+    width: 4.6em;
+    height: 1.1em;
+    left: 2.2em;
+    top: 4.6em;
+    background:
+        radial-gradient(circle, #2b2d42 55%, transparent 58%) left / 1.1em 1.1em no-repeat,
+        radial-gradient(circle, #2b2d42 55%, transparent 58%) right / 1.1em 1.1em no-repeat;
+}
+
+
+.avatar .smile {
+    width: 2.6em;
+    height: 1.3em;
+    left: 3.2em;
+    top: 6.6em;
+    border-bottom: 0.45em solid #b14a4a;
+    border-radius: 0 0 2em 2em;
+}
+
+
+.avatar .neck {
+    width: 3em;
+    height: 2.5em;
+    left: 6.5em;
+    top: 11em;
+    background: var(--skin);
+    z-index: 1;
+}
+
+
+.avatar .body {
+    width: 14em;
+    height: 7.5em;
+    left: 1em;
+    top: 12.5em;
+    background: var(--outfit);
+    border-radius: 6em 6em 1.5em 1.5em;
+    z-index: 2;
+}
+
+
+/* hair on top of the head */
+.avatar .hair-top {
+    background: var(--hair);
+    z-index: 4;
+}
+
+
+/* hair behind the head (only long styles use it) */
+.avatar .hair-back {
+    background: var(--hair);
+    z-index: 0;
+    display: none;
+}
+
+
+/* --- boy: short hair --- */
+.avatar[data-gender="boy"] .hair-top {
+    width: 9.6em;
+    height: 4.2em;
+    left: 3.2em;
+    top: 1.3em;
+    border-radius: 5em 5em 1.5em 1.5em;
+}
+
+
+/* --- Girl: long hair with a fringe --- */
+.avatar[data-gender="girl"] .hair-top {
+    width: 9.8em;
+    height: 4em;
+    left: 3.1em;
+    top: 1.2em;
+    border-radius: 5em 5em 2em 2em;
+}
+
+
+.avatar[data-gender="girl"] .hair-back {
+    display: block;
+    width: 11.5em;
+    height: 12.5em;
+    left: 2.25em;
+    top: 1.5em;
+    border-radius: 5em 5em 2em 2em;
+}
+
+
+/* --- Non-binary: top bun --- */
+.avatar[data-gender="nonbinary"] .hair-top {
+    width: 9.6em;
+    height: 3.6em;
+    left: 3.2em;
+    top: 1.6em;
+    border-radius: 5em 5em 1em 1em;
+}
+
+
+.avatar[data-gender="nonbinary"] .hair-back {
+    display: block;
+    width: 4.4em;
+    height: 4.4em;
+    left: 5.8em;
+    top: -1.2em;
+    border-radius: 50%;
+    z-index: 4;
+}
+
+/* small version for the HUD */
+.avatar-mini {
+    font-size: 5.5px;
+}
