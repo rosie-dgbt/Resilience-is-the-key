@@ -125,3 +125,66 @@
 </html>
 
 
+
+<!-- ============================================= -->
+ <!-- SCREEN 3: MAIN GAME HUD                       -->
+<!-- ============================================= -->
+ <section id="gameScreen" class="screen">
+  
+  <!-- Top bar -->
+  <header class="top-bar">
+    <button id="editBtn" class="btn btn-light btn-small"> ✏️ Edit Character</button>
+    <div class="meter">
+      <span id="moodEmoji" class="mood">😐</span>
+      <div class="meter-track">
+        <div id="meterFill" class="meter-fill"></div>
+      </div>
+      <span id="meterText" class="meter-text">0 / 30</span>
+    </div>
+
+    <button id="catalogBtn" class="icon-btn" aria-label="Challenge catalog">📚</button>
+    <button id="trophyBtn" class="icon-btn" aria-label="Achievements">🏆<span id="trophyDot" class="dot hidden"></span></button>
+    <button id="menuBtn" class="icon-btn" aria-label="Menu">☰</button>
+  </header>
+
+
+  <div class="hud-layout">
+    <!-- Left sidebar -->
+    <aside class="sidebar">
+      <div class="mini-avatar-box">
+        <div class="avatar mini" id="hudAvatar">
+          <div class="hair-back"></div>
+          <div class="neck"></div>
+          <div class="body"></div>
+          <div class="head">
+            <div class="eyes"></div>
+            <div class="smile"></div>
+          </div>
+          <div class="hair-top"></div>
+        </div>
+        <p id="hudName" class="hud-name">Player</p>
+      </div>
+
+
+      <p id="speechBubble" class="speech">You've got this!</p>
+
+      <div class="challenge-card">
+        <p id="challengeDay" class="challenge-day">Day 1 Challenge</p>
+        <h2 id="challengeTitle">One Step at a Time</h2>
+        <p id="challengeText"></p>
+        <button id="todayBtn" class="btn btn-light btn-small hidden">← Back to today</button>
+      </div>
+    </aside>
+
+
+    <!-- Right arena: the day's mini-game loads in the iframe -->
+    <main id="missionArea" class="mission-area">
+      <iframe id="gameFrame" title="Daily mini-game"></iframe>
+      <div id="comingSoon" class="coming-soon hidden">
+        <p class="big-emoji">🚧</p>
+        <h2 id="comingSoonTitle">Day 2 is on its way</h2>
+        <p> You finished today's step. Come back for the next challenge!</p>
+      </div>
+    </main>
+  </div>
+ </section>
