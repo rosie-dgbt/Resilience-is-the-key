@@ -430,3 +430,83 @@ button {
 .avatar-mini {
     font-size: 5.5px;
 }
+
+
+/*============================================= */
+/* SCREEN 3: GAME HUD                            */
+/*============================================= */
+#gameScreen.active {
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: 16px;
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+.top-bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--card);
+    padding: 10px 14px;
+    border-radius: 20px;
+    box-shadow: 0 8px 24px rgba(60, 50, 140, 0.08);
+}
+
+.meter {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.mood {
+    font-size: 28px;
+}
+
+.meter-track {
+    flex: 1;
+    height: 16px;
+    background: var(--line);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.meter-fill {
+    height: 100%;
+    width: 0%;
+    backkground: hsl(20, 85%, 60%);
+    border-radius: 999px;
+    transition: width 0.8s ease, backgrouound 0.8s;
+}
+
+.meter.text {
+    font-weight: 900;
+    min-width: 58px;
+    text-align: right;
+}
+
+.icon-btn {
+    position: relative;
+    background: var(--line);
+    font-size: 20px;
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+}
+
+.icon-btn:hover {
+    background: #d6d3ee;
+}
+
+/* red dot on the trophy when there's an award to collect */
+.dot {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 10px;
+    height: 10px;
+    background: var(--coral);
+    border-radius: 50%;
+}
