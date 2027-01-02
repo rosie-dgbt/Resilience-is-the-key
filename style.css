@@ -500,6 +500,8 @@ button {
     background: #d6d3ee;
 }
 
+
+
 /* red dot on the trophy when there's an award to collect */
 .dot {
     position: absolute;
@@ -509,4 +511,113 @@ button {
     height: 10px;
     background: var(--coral);
     border-radius: 50%;
+}
+
+.hud-layout {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 16px;
+    align-items: start;
+}
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.mini-avatar-box {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 18px 0 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hud-name {
+    font-weight: 900;
+    margin-top: 6px;
+}
+
+
+
+/* speech bubble with a little tail pointing up */
+.speech {
+    position: relative;
+    background: var(--card);
+    border: 2px solid var(--primary);
+    border-radius: 18px;
+    padding: 12px 14px;
+    font-weight: 700;           
+    cursor: pointer;
+}
+
+.speech::before {
+    content: "";
+    position: absolute;
+    top:  -10px;
+    left: 50%;
+    margin-left: -9px;
+    border-left: 9px solid transparent;
+    border-right: 9px solid transparent;
+    border-bottom: 10px solid var(--primary);
+}
+
+.challenge-card {
+    background: linear-gradient(135deg, var(--primary), #8b7cf6);
+    color: white;
+    border-radius: 20px;
+    padding: 18px;
+}
+
+.challenge-day {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.85;
+}
+
+.challenge-card h2 {
+    margin: 4px 0 8px;
+}
+
+.challenge-card p {
+    line-height: 1.45;
+}
+
+.mission-area {
+    background: var(--card);
+    border-radius: 20px;
+    overflow: hidden;
+    min-height: 660px;
+    box-shadow: 0 8px 24px rgba(60, 50, 140, 0.08);
+}
+
+#gameFrame {
+    width: 100%;
+    height: 660px;
+    border: none;
+    display: block;
+}
+
+.coming-soon {
+    height: 660px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 24px;
+    gap: 8px;
+    color: var(--muted);
+}
+
+.coming-soon h2 {
+    color: var(--ink);
+}
+
+.big-emoji {
+    font-size: 64px;
 }
